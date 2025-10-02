@@ -15,7 +15,7 @@ class OrderController extends Controller
     {
         // Get cart items for the current user
         $cartItems = Cart::with('meal')
-            ->where('user_id', Auth::id())
+            ->where('user_id', (string)Auth::id())
             ->get();
             
         if ($cartItems->count() === 0) {
@@ -49,7 +49,7 @@ class OrderController extends Controller
         
         // Get cart items
         $cartItems = Cart::with('meal')
-            ->where('user_id', Auth::id())
+            ->where('user_id', (string)Auth::id())
             ->get();
             
         if ($cartItems->count() === 0) {
@@ -72,22 +72,22 @@ class OrderController extends Controller
             $fullAddress .= "\nPhone: " . $request->phone;
         }
         
-        DB::beginTransaction();
-        
         try {
             // Create the order
             $order = Order::create([
-                'user_id' => Auth::id(),
+                'user_id' => (string)Auth::id(),
                 'name' => $request->name,
                 'email' => $request->email,
                 'address' => $fullAddress,
-                'total_amount' => $grandTotal
+                'total_amount' => $grandTotal,
+                'status' => 'pending',
+                'order_date' => now()
             ]);
             
             // Create order items
             foreach ($cartItems as $cartItem) {
                 OrderItem::create([
-                    'order_id' => $order->order_id,
+                    'order_id' => $order->_id,
                     'meal_id' => $cartItem->meal_id,
                     'quantity' => $cartItem->quantity,
                     'price' => $cartItem->meal->price ?? 0
@@ -95,15 +95,13 @@ class OrderController extends Controller
             }
             
             // Clear the cart
-            Cart::where('user_id', Auth::id())->delete();
+            Cart::where('user_id', (string)Auth::id())->delete();
             
-            DB::commit();
-            
-            return redirect()->route('order.confirmation', $order->order_id)
+            return redirect()->route('order.confirmation', $order->_id)
                 ->with('success', 'Order placed successfully!');
                 
         } catch (\Exception $e) {
-            DB::rollback();
+            \Log::error('Order creation failed: ' . $e->getMessage());
             return back()->withInput()->with('error', 'Failed to place order. Please try again.');
         }
     }
@@ -111,8 +109,8 @@ class OrderController extends Controller
     public function confirmation($orderId)
     {
         $order = Order::with(['orderItems.meal'])
-            ->where('order_id', $orderId)
-            ->where('user_id', Auth::id())
+            ->where('_id', $orderId)
+            ->where('user_id', (string)Auth::id())
             ->firstOrFail();
             
         return view('checkout.confirmation', compact('order'));
@@ -121,7 +119,7 @@ class OrderController extends Controller
     public function myOrders()
     {
         $orders = Order::with(['orderItems.meal'])
-            ->where('user_id', Auth::id())
+            ->where('user_id', (string)Auth::id())
             ->orderBy('created_at', 'desc')
             ->paginate(10);
             

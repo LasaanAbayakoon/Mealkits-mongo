@@ -2,16 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Meal extends Model
 {
-    /**
-     * The primary key for the model.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'meal_id';
+    protected $connection = 'mongodb';
+    protected $collection = 'meals';
+    // MongoDB uses _id as primary key by default
 
     /**
      * The attributes that are mass assignable.

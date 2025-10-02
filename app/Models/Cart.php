@@ -2,16 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Cart extends Model
 {
-    protected $table = 'cart';
+    protected $connection = 'mongodb';
+    protected $collection = 'cart';
     
     protected $fillable = [
         'user_id',
         'meal_id',
-        'quantity'
+        'quantity',
+        'added_at'
     ];
     
     public $timestamps = false; // Using custom 'added_at' field
@@ -19,13 +21,13 @@ class Cart extends Model
     // Relationship to get the meal details
     public function meal()
     {
-        return $this->belongsTo(Meal::class, 'meal_id', 'meal_id');
+        return $this->belongsTo(Meal::class, 'meal_id', '_id');
     }
     
     // Relationship to get the user
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id', 'user_id');
+        return $this->belongsTo(User::class, 'user_id', '_id');
     }
     
     // Get total price for this cart item

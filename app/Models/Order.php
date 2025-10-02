@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $table = 'orders';
-    protected $primaryKey = 'order_id';
+    protected $connection = 'mongodb';
+    protected $collection = 'orders';
+    // MongoDB uses _id as primary key by default
     
     protected $fillable = [
         'user_id',
@@ -19,7 +20,9 @@ class Order extends Model
         'city',
         'state',
         'postal_code',
-        'country'
+        'country',
+        'status',
+        'order_date'
     ];
     
     public $timestamps = true;
@@ -33,13 +36,13 @@ class Order extends Model
     // Relationship to user
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id', 'user_id');
+        return $this->belongsTo(User::class, 'user_id', '_id');
     }
     
     // Relationship to order items
     public function orderItems()
     {
-        return $this->hasMany(OrderItem::class, 'order_id', 'order_id');
+        return $this->hasMany(OrderItem::class, 'order_id', '_id');
     }
     
     // Get formatted total

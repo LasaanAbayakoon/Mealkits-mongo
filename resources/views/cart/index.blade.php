@@ -1,14 +1,4 @@
-@extends('layout            <div class="space-x-6">
-                <a href="{{ url('/home') }}" class="text-lg text-gray-700 hover:text-green-600 transition">Home</a>
-                <a href="{{ url('/about') }}" class="text-lg text-gray-700 hover:text-green-600 transition">About Us</a>
-                <a href="{{ url('/meals') }}" class="text-lg text-gray-700 hover:text-green-600 transition">Meals</a>
-                <a href="{{ url('/recipes') }}" class="text-lg text-gray-700 hover:text-green-600 transition">Recipes</a>
-                <a href="{{ url('/cart') }}" class="text-lg text-green-600 font-semibold">Cart</a>
-                @if(auth()->user()->is_admin)
-                    <a href="{{ route('admin.dashboard') }}" class="text-lg text-blue-600 hover:text-blue-800 transition font-semibold">Admin</a>
-                @endif
-                <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-lg text-red-600 hover:text-red-800 transition">Logout</a>
-            </div>
+@extends('layouts.app')
 
 @section('content')
 <div class="bg-green-50 min-h-screen">

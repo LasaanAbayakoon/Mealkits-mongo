@@ -13,7 +13,7 @@ class CartController extends Controller
     public function index()
     {
         $cartItems = Cart::with('meal')
-            ->where('user_id', Auth::id())
+            ->where('user_id', (string)Auth::id())
             ->get();
             
         $cartTotal = $cartItems->sum(function ($item) {
@@ -28,20 +28,20 @@ class CartController extends Controller
     public function add(Request $request)
     {
         $request->validate([
-            'meal_id' => 'required|integer',
+            'meal_id' => 'required|string',
             'quantity' => 'integer|min:1|max:10'
         ]);
         
         $mealId = $request->meal_id;
         $quantity = $request->quantity ?? 1;
-        $userId = Auth::id();
+        $userId = (string)Auth::id();
         
         // Check if meal exists
-        $meal = Meal::where('meal_id', $mealId)->first();
+        $meal = Meal::where('_id', $mealId)->first();
         if (!$meal) {
             return response()->json([
                 'success' => false,
-                'message' => 'Meal not found'
+                'message' => 'Meal not found. ID: ' . $mealId
             ], 404);
         }
         
@@ -59,7 +59,8 @@ class CartController extends Controller
             Cart::create([
                 'user_id' => $userId,
                 'meal_id' => $mealId,
-                'quantity' => $quantity
+                'quantity' => $quantity,
+                'added_at' => now()
             ]);
         }
         
@@ -79,8 +80,8 @@ class CartController extends Controller
             'quantity' => 'required|integer|min:1|max:10'
         ]);
         
-        $cartItem = Cart::where('id', $id)
-            ->where('user_id', Auth::id())
+        $cartItem = Cart::where('_id', $id)
+            ->where('user_id', (string)Auth::id())
             ->first();
             
         if (!$cartItem) {
@@ -94,7 +95,7 @@ class CartController extends Controller
         $cartItem->save();
         
         // Recalculate totals
-        $cartItems = Cart::with('meal')->where('user_id', Auth::id())->get();
+        $cartItems = Cart::with('meal')->where('user_id', (string)Auth::id())->get();
         $cartTotal = $cartItems->sum(function ($item) {
             return $item->quantity * ($item->meal->price ?? 0);
         });
@@ -112,8 +113,8 @@ class CartController extends Controller
     
     public function remove($id)
     {
-        $cartItem = Cart::where('id', $id)
-            ->where('user_id', Auth::id())
+        $cartItem = Cart::where('_id', $id)
+            ->where('user_id', (string)Auth::id())
             ->first();
             
         if (!$cartItem) {
@@ -126,7 +127,7 @@ class CartController extends Controller
         $cartItem->delete();
         
         // Recalculate totals
-        $cartItems = Cart::with('meal')->where('user_id', Auth::id())->get();
+        $cartItems = Cart::with('meal')->where('user_id', (string)Auth::id())->get();
         $cartTotal = $cartItems->sum(function ($item) {
             return $item->quantity * ($item->meal->price ?? 0);
         });
@@ -143,7 +144,7 @@ class CartController extends Controller
     
     public function clear()
     {
-        Cart::where('user_id', Auth::id())->delete();
+        Cart::where('user_id', (string)Auth::id())->delete();
         
         return response()->json([
             'success' => true,
@@ -156,7 +157,7 @@ class CartController extends Controller
     
     public function getCartCount()
     {
-        $cartCount = Cart::where('user_id', Auth::id())->sum('quantity');
+        $cartCount = Cart::where('user_id', (string)Auth::id())->sum('quantity');
         
         return response()->json([
             'cart_count' => $cartCount

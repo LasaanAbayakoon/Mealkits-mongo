@@ -15,8 +15,19 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check() || !auth()->user()->is_admin) {
-            return redirect()->route('login')->with('error', 'You do not have admin access.');
+        // For API routes, return JSON error
+        if ($request->expectsJson() || $request->is('api/*')) {
+            if (!auth()->check() || !auth()->user()->is_admin) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Unauthorized. Admin access required.'
+                ], 403);
+            }
+        } else {
+            // For web routes, redirect to login
+            if (!auth()->check() || !auth()->user()->is_admin) {
+                return redirect()->route('login')->with('error', 'You do not have admin access.');
+            }
         }
         
         return $next($request);

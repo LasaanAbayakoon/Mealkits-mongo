@@ -38,11 +38,9 @@
     <div class="max-w-7xl mx-auto px-4 text-center">
         <h2 class="text-4xl font-bold text-green-600 mb-6">About MealKits</h2>
         <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed mb-8">
-            Welcome to MealKits! This is my web development project for my Computer Science degree. 
-            I've built a meal kit delivery service using Laravel, PHP, and MySQL. The website lets users browse meals, 
-            add them to cart, and place orders. I also implemented an admin panel for managing users, meals, and orders.
-            <br><br>
-            <strong>Technologies used:</strong> Laravel 11, PHP 8.4, MySQL, Tailwind CSS, Blade Templates, Jetstream Authentication
+            Welcome to MealKits! We're passionate about bringing delicious, fresh meals directly to your doorstep. 
+            Our service lets you browse a variety of carefully curated meals, add them to your cart, and place orders 
+            with ease. We've designed every aspect of our platform to make meal planning simple and enjoyable for you.
         </p>
         <div class="mt-8">
             <a href="{{ url('/about') }}" class="bg-white text-black border-2 border-green-600 py-3 px-8 rounded-lg hover:bg-green-50 transition text-lg font-semibold">

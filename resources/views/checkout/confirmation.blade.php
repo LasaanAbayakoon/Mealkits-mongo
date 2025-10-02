@@ -37,8 +37,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
                 </div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Order #{{ $order->order_id }}</h2>
-                <p class="text-gray-600">Placed on {{ \Carbon\Carbon::parse($order->created_at)->format('F j, Y \a\t g:i A') }}</p>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Order #{{ substr($order->_id, -8) }}</h2>
+                <p class="text-gray-600">Placed on {{ $order->created_at->format('F j, Y \a\t g:i A') }}</p>
             </div>
             
             <div class="grid md:grid-cols-2 gap-8">
@@ -85,7 +85,7 @@
             <div class="border-t border-gray-200 mt-8 pt-6">
                 <div class="flex justify-between items-center">
                     <span class="text-xl font-bold text-gray-800">Total Paid</span>
-                    <span class="text-xl font-bold text-green-600">${{ number_format($order->total, 2) }}</span>
+                    <span class="text-xl font-bold text-green-600">${{ number_format($order->total_amount, 2) }}</span>
                 </div>
             </div>
         </div>

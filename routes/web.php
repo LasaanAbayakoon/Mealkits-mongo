@@ -13,8 +13,22 @@ Route::middleware(['auth'])->group(function () {
     })->name('home');
     
     Route::get('/dashboard', function () {
-        return redirect()->route('home');
+        return view('dashboard');
     })->name('dashboard');
+    
+    // Livewire Demo Route
+    Route::get('/livewire-demo', function () {
+        return view('livewire-demo');
+    })->name('livewire.demo');
+    
+    // Debug route to check meals
+    Route::get('/debug-meals', function () {
+        $meals = \App\Models\Meal::all();
+        return response()->json([
+            'count' => $meals->count(),
+            'meals' => $meals->toArray()
+        ]);
+    })->name('debug.meals');
     
     // Dedicated pages for each section
     Route::get('/about', function () {

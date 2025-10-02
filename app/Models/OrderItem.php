@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class OrderItem extends Model
 {
-    protected $table = 'order_items';
+    protected $connection = 'mongodb';
+    protected $collection = 'order_items';
     
     protected $fillable = [
         'order_id',
@@ -20,13 +21,13 @@ class OrderItem extends Model
     // Relationship to order
     public function order()
     {
-        return $this->belongsTo(Order::class, 'order_id', 'order_id');
+        return $this->belongsTo(Order::class, 'order_id', '_id');
     }
     
     // Relationship to meal
     public function meal()
     {
-        return $this->belongsTo(Meal::class, 'meal_id', 'meal_id');
+        return $this->belongsTo(Meal::class, 'meal_id', '_id');
     }
     
     // Get total for this item
