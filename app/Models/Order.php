@@ -36,7 +36,7 @@ class Order extends Model
     // Relationship to user
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id', '_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
     
     // Relationship to order items

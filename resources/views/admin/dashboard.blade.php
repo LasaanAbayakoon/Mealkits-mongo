@@ -136,9 +136,9 @@
                         @foreach($recentOrders as $order)
                         <tr class="bg-white border-b hover:bg-gray-50">
                             <td class="px-6 py-4 font-medium text-gray-900">
-                                #{{ $order->order_id }}
+                                #{{ $order->order_id ?? $order->_id }}
                             </td>
-                            <td class="px-6 py-4">{{ $order->user->name }}</td>
+                            <td class="px-6 py-4">{{ $order->user ? $order->user->name : 'Deleted User' }}</td>
                             <td class="px-6 py-4">${{ number_format($order->total_amount, 2) }}</td>
                             <td class="px-6 py-4">
                                 <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">

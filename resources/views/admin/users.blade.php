@@ -52,7 +52,7 @@
                         @forelse($users as $user)
                         <tr class="bg-white border-b hover:bg-gray-50">
                             <td class="px-6 py-4 font-medium text-gray-900">
-                                {{ $user->user_id }}
+                                {{ $user->_id }}
                             </td>
                             <td class="px-6 py-4">{{ $user->name }}</td>
                             <td class="px-6 py-4">{{ $user->email }}</td>
@@ -69,7 +69,7 @@
                             </td>
                             <td class="px-6 py-4">
                                 @if(!$user->is_admin)
-                                    <button onclick="deleteUser({{ $user->user_id }}, '{{ $user->name }}')" 
+                                    <button onclick="deleteUser('{{ $user->_id }}', '{{ $user->name }}')" 
                                             class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs transition-colors">
                                         Delete
                                     </button>

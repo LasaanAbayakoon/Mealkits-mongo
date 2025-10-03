@@ -42,10 +42,10 @@
                         @forelse($orders as $order)
                         <tr class="bg-white border-b hover:bg-gray-50">
                             <td class="px-6 py-4 font-medium text-gray-900">
-                                #{{ $order->order_id }}
+                                #{{ $order->order_id ?? $order->_id }}
                             </td>
-                            <td class="px-6 py-4">{{ $order->user->name }}</td>
-                            <td class="px-6 py-4">{{ $order->user->email }}</td>
+                            <td class="px-6 py-4">{{ $order->user ? $order->user->name : 'Deleted User' }}</td>
+                            <td class="px-6 py-4">{{ $order->user ? $order->user->email : 'N/A' }}</td>
                             <td class="px-6 py-4">{{ $order->orderItems->count() }} items</td>
                             <td class="px-6 py-4 font-semibold">${{ number_format($order->total_amount, 2) }}</td>
                             <td class="px-6 py-4">
@@ -55,7 +55,7 @@
                             </td>
                             <td class="px-6 py-4">{{ $order->created_at->format('M d, Y') }}</td>
                             <td class="px-6 py-4">
-                                <button onclick="viewOrder({{ $order->order_id }})" 
+                                <button onclick="viewOrder('{{ $order->_id }}')" 
                                         class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-xs transition-colors">
                                     View Details
                                 </button>

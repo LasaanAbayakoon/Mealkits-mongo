@@ -54,11 +54,11 @@
                     <p class="text-2xl font-bold text-green-600 mb-4">${{ number_format($meal->price, 2) }}</p>
                     
                     <div class="flex space-x-2">
-                        <a href="{{ route('admin.edit-meal', $meal->meal_id) }}" 
+                        <a href="{{ route('admin.edit-meal', $meal->_id) }}" 
                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-center text-sm transition-colors">
                             Edit
                         </a>
-                        <button onclick="deleteMeal({{ $meal->meal_id }}, '{{ $meal->meal_name }}')" 
+                        <button onclick="deleteMeal('{{ $meal->_id }}', '{{ $meal->meal_name }}')" 
                                 class="flex-1 bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded text-sm transition-colors">
                             Delete
                         </button>

@@ -16,10 +16,10 @@ class Meal extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'meal_name',
         'description',
         'price',
-        'image',
+        'image_url',
         'quantity',
     ];
 
