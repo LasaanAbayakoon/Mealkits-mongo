@@ -8,7 +8,6 @@ class Meal extends Model
 {
     protected $connection = 'mongodb';
     protected $collection = 'meals';
-    // MongoDB uses _id as primary key by default
 
     /**
      * The attributes that are mass assignable.

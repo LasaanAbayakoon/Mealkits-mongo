@@ -8,7 +8,6 @@ class Order extends Model
 {
     protected $connection = 'mongodb';
     protected $collection = 'orders';
-    // MongoDB uses _id as primary key by default
     
     protected $fillable = [
         'user_id',

@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'mongodb'),
+    'default' => env('DB_CONNECTION', 'sqlite'),
 
     /*
     |--------------------------------------------------------------------------
@@ -117,7 +117,6 @@ return [
             'dsn' => env('MONGODB_CONNECTION'),
             'database' => env('MONGODB_DATABASE', 'meal_kits_db'),
         ],
-
 
     ],
 

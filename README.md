@@ -1,15 +1,14 @@
-# MealKits - Student Web Development Project 🍽️
+# MealKits - Meal Kit Delivery Service 🍽️
 
 <p align="center">
 <img src="https://img.shields.io/badge/Laravel-11-red?style=for-the-badge&logo=laravel" alt="Laravel">
 <img src="https://img.shields.io/badge/PHP-8.4-blue?style=for-the-badge&logo=php" alt="PHP">
-<img src="https://img.shields.io/badge/MySQL-Database-orange?style=for-the-badge&logo=mysql" alt="MySQL">
-<img src="https://img.shields.io/badge/Student%20Project-CS%202025-green?style=for-the-badge" alt="Student Project">
+<img src="https://img.shields.io/badge/MongoDB-Database-green?style=for-the-badge&logo=mongodb" alt="MongoDB">
 </p>
 
 ## About This Project 📚
 
-This is my semester project for **Computer Science Web Development** course (Fall 2025). I built a complete meal kit delivery website from scratch using Laravel and PHP! This project demonstrates my understanding of:
+MealKits is a complete meal kit delivery website built with Laravel and MongoDB. This application features:
 
 - **Full-Stack Web Development** with Laravel MVC architecture
 - **Database Design** and relationships using MySQL
@@ -33,7 +32,7 @@ This is my semester project for **Computer Science Web Development** course (Fal
 ## Technologies Used 💻
 
 - **Backend**: Laravel 11.x, PHP 8.4
-- **Database**: MySQL with XAMPP
+- **Database**: MongoDB with Laravel MongoDB package
 - **Frontend**: Blade Templates, Tailwind CSS, Alpine.js
 - **Authentication**: Laravel Jetstream with Fortify
 - **Build Tools**: Vite, NPM
@@ -41,12 +40,14 @@ This is my semester project for **Computer Science Web Development** course (Fal
 
 ## Database Structure 🗄️
 
+**MongoDB Collections:**
+
 ```
-users (id, name, email, password, is_admin)
-meals (id, name, description, price, image, created_at)
-cart (id, user_id, meal_id, quantity)
-orders (id, user_id, total_amount, status, address, phone, city, district)
-order_items (id, order_id, meal_id, quantity, price)
+users: { _id, name, email, password, is_admin, created_at, updated_at }
+meals: { _id, name, description, price, image, created_at, updated_at }
+carts: { _id, user_id, meal_id, quantity, created_at, updated_at }
+orders: { _id, user_id, total_amount, status, address, phone, city, district, created_at, updated_at }
+order_items: { _id, order_id, meal_id, quantity, price, created_at, updated_at }
 ```
 
 ## How to Run This Project 🚀
@@ -70,9 +71,9 @@ order_items (id, order_id, meal_id, quantity, price)
    ```
 
 4. **Database Configuration**
-   - Start XAMPP and create `meal_kits_db` database
-   - Update `.env` with your database credentials
-   - Run migrations: `php artisan migrate`
+   - Start MongoDB service
+   - Update `.env` with your MongoDB connection string
+   - The application will automatically create collections as needed
 
 5. **Build Assets and Start Server**
    ```bash
@@ -82,17 +83,17 @@ order_items (id, order_id, meal_id, quantity, price)
 
 6. **Visit**: `http://127.0.0.1:8000`
 
-## What I Learned 📖
+## Technical Features 📖
 
-This project was a great learning experience! I gained hands-on experience with:
+This application includes:
 
-- **MVC Architecture** - Separation of concerns in Laravel
-- **Database Design** - Creating efficient table relationships
-- **Authentication Systems** - Implementing secure user login
-- **CRUD Operations** - Create, Read, Update, Delete functionality
-- **API Consumption** - Working with external REST APIs
-- **Frontend Integration** - Combining backend data with responsive UI
-- **Security Practices** - CSRF protection, input validation, SQL injection prevention
+- **MVC Architecture** - Laravel framework structure
+- **MongoDB Database** - NoSQL document storage
+- **Authentication Systems** - Secure user registration and login
+- **CRUD Operations** - Complete data management functionality
+- **API Integration** - External recipe API consumption
+- **Responsive Design** - Mobile-first UI implementation
+- **Security Features** - CSRF protection, input validation, data sanitization
 
 ## Future Improvements 🔮
 
@@ -105,19 +106,10 @@ If I continue developing this project, I would add:
 - 📱 Progressive Web App (PWA) features
 - 📊 Analytics dashboard for admins
 
-## Course Information 🎓
+## Contributing 🤝
 
-- **Course**: Web Development Fundamentals
-- **Semester**: Fall 2025
-- **Project Duration**: 8 weeks
-- **Grade Target**: A+ 🤞
+Feel free to fork this project and submit pull requests for any improvements.
 
----
+## License �
 
-**Student Note**: *"This project taught me that Stack Overflow is my best friend and that debugging is 90% of programming. Also learned that coffee is essential for late-night coding sessions! ☕"*
-
-## Screenshots 📸
-
-*Screenshots would go here if this were a real submission*
-
-**Project Status**: ✅ Complete and ready for grading!
+This project is open source and available under the [MIT License](LICENSE).

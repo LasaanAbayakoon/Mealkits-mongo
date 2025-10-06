@@ -60,19 +60,14 @@ class AdminController extends Controller
             'meal_name' => 'required|string|max:255',
             'description' => 'required|string',
             'price' => 'required|numeric|min:0',
-            'image_url' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image_url' => 'required|string',
         ]);
-
-        $imagePath = null;
-        if ($request->hasFile('image_url')) {
-            $imagePath = $request->file('image_url')->store('meals', 'public');
-        }
 
         Meal::create([
             'meal_name' => $request->meal_name,
             'description' => $request->description,
             'price' => $request->price,
-            'image_url' => $imagePath ? '/storage/' . $imagePath : null,
+            'image_url' => $request->image_url,
         ]);
 
         return redirect()->route('admin.meals')->with('success', 'Meal created successfully.');
@@ -92,24 +87,14 @@ class AdminController extends Controller
             'meal_name' => 'required|string|max:255',
             'description' => 'required|string',
             'price' => 'required|numeric|min:0',
-            'image_url' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image_url' => 'nullable|string',
         ]);
-
-        $imagePath = $meal->image_url;
-        if ($request->hasFile('image_url')) {
-            // Delete old image if exists
-            if ($meal->image_url && Storage::disk('public')->exists(str_replace('/storage/', '', $meal->image_url))) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $meal->image_url));
-            }
-            
-            $imagePath = '/storage/' . $request->file('image_url')->store('meals', 'public');
-        }
 
         $meal->update([
             'meal_name' => $request->meal_name,
             'description' => $request->description,
             'price' => $request->price,
-            'image_url' => $imagePath,
+            'image_url' => $request->image_url ?: $meal->image_url,
         ]);
 
         return redirect()->route('admin.meals')->with('success', 'Meal updated successfully.');
@@ -118,11 +103,6 @@ class AdminController extends Controller
     public function deleteMeal($id)
     {
         $meal = Meal::findOrFail($id);
-        
-        // Delete image if exists
-        if ($meal->image_url && Storage::disk('public')->exists(str_replace('/storage/', '', $meal->image_url))) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $meal->image_url));
-        }
         
         $meal->delete();
         return redirect()->back()->with('success', 'Meal deleted successfully.');

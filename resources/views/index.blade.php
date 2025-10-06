@@ -7,7 +7,6 @@
     <div class="max-w-7xl mx-auto px-4 text-center">
         <h1 class="text-5xl font-bold text-green-700 mb-4">Welcome to MealKits</h1>
         <p class="text-xl text-gray-600">Delicious meals delivered to your door</p>
-        <p class="text-sm text-gray-500 mt-2">A student project for CS 2025 - Web Development Course</p>
     </div>
 </div>
 
